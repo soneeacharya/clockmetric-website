@@ -10,6 +10,7 @@ export default function SignupPage() {
   const [workspaceName, setWorkspaceName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -19,6 +20,8 @@ export default function SignupPage() {
     if (loading) return;
 
     setLoading(true);
+    setFormError("");
+    try {
 
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(),
@@ -35,13 +38,14 @@ export default function SignupPage() {
     setLoading(false);
 
     if (error) {
-      alert(error.message);
+      setFormError(error.message);
       return;
     }
 
     if (data.user) {
   setSuccess(true);
 }
+    } catch { setFormError("Unable to create your account. Please try again."); } finally { setLoading(false); }
   }
 
   return (
@@ -69,7 +73,7 @@ export default function SignupPage() {
             </span>
 
             <a
-              href="https://app.clockmetric.com"
+              href="https://beamish-zabaione-4dcac2.netlify.app"
               className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 font-bold text-slate-700 transition hover:bg-slate-50"
             >
               Log in
@@ -87,7 +91,7 @@ export default function SignupPage() {
           </span>
 
           <h1 className="mt-5 max-w-[560px] text-4xl font-extrabold leading-[1.08] tracking-[-0.05em]">
-            Start tracking your team with
+            Set up your workspace with
             <span className="text-orange-500"> ClockMetric.</span>
           </h1>
 
@@ -98,64 +102,48 @@ export default function SignupPage() {
 
           <div className="mt-8 space-y-4 text-sm font-medium text-slate-700">
             <div>✓ 14-day free trial</div>
-            <div>✓ No credit card required</div>
-            <div>✓ Without AI: A$10 per active employee/month</div>
-            <div>✓ With AI: A$13 per active employee/month</div>
+            
+            <div>✓ A$10 per person per month, or A$13 with AI</div>
             <div>✓ Desktop screenshot and activity tracking</div>
-            <div>✓ Reports on both plans; daily AI summaries on the With AI plan</div>
+            <div>✓ Project reports and optional daily AI summaries</div>
           </div>
         </div>
 
         {/* SIGNUP CARD */}
         {/* SIGNUP CARD */}
 {success ? (
+  <div className="rounded-[22px] border border-slate-200 bg-white p-8 text-center shadow-[0_16px_45px_rgba(15,23,42,0.08)]">
+    <Image
+      src="/app_icon.png"
+      alt="ClockMetric"
+      width={54}
+      height={54}
+      className="mx-auto"
+    />
 
-<div className="rounded-[24px] border border-orange-200 bg-white p-8 text-center shadow-[0_16px_45px_rgba(15,23,42,0.08)]">
-  <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-50">
-    <span className="text-4xl">✉️</span>
-  </div>
+    <h2 className="mt-5 text-2xl font-extrabold">
+      Account created
+    </h2>
 
-  <h2 className="mt-6 text-2xl font-extrabold text-slate-950">
-    Check your email!
-  </h2>
-
-  <p className="mt-3 text-sm leading-6 text-slate-600">
-    We've sent a confirmation link to{" "}
-    <strong className="text-slate-900">{email}</strong>.
-    Please verify your email to activate your ClockMetric workspace.
-  </p>
-
-  <div className="mt-6 rounded-xl border border-orange-100 bg-orange-50 p-4 text-left">
-    <p className="text-xs font-bold text-orange-700">
-      Didn't receive the email?
+    <p className="mt-3 text-sm leading-6 text-slate-600">
+      Please check your email and confirm your ClockMetric account.
     </p>
-    <p className="mt-1 text-xs leading-5 text-slate-600">
-      Check your spam or junk folder. Delivery can sometimes
-      take a few minutes.
+
+    <div className="mt-6 space-y-3">
+      <a
+        href="https://beamish-zabaione-4dcac2.netlify.app"
+        className="block w-full rounded-xl bg-orange-500 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-orange-600"
+      >
+        Open ClockMetric
+      </a>
+
+
+    </div>
+
+    <p className="mt-5 text-[11px] text-slate-400">
+      Confirm your email to continue setting up your workspace.
     </p>
   </div>
-
-  <a
-    href="https://mail.google.com/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="mt-6 block w-full rounded-xl bg-orange-500 px-5 py-3.5 text-sm font-extrabold text-white transition hover:bg-orange-600"
-  >
-    Open Gmail
-  </a>
-
-  <a
-    href="https://app.clockmetric.com"
-    className="mt-3 block w-full rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-  >
-    Already verified? Log in
-  </a>
-
-  <p className="mt-5 text-[11px] text-slate-400">
-    Your 14-day free trial begins when your workspace is activated.
-  </p>
-</div>
-
 ) : (
   <div className="rounded-[22px] border border-slate-200 bg-white p-6 shadow-[0_16px_45px_rgba(15,23,42,0.08)]">
     <div className="text-center">
@@ -179,13 +167,15 @@ export default function SignupPage() {
     </div>
 
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      {formError && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{formError}</p>}
       <div>
-        <label className="mb-1.5 block text-xs font-bold text-slate-700">
+        <label htmlFor="full-name" className="mb-1.5 block text-xs font-bold text-slate-700">
           Full name
         </label>
 
         <input
           type="text"
+          id="full-name" autoComplete="name"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           placeholder="Your full name"
@@ -195,12 +185,13 @@ export default function SignupPage() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-bold text-slate-700">
+        <label htmlFor="workspace-name" className="mb-1.5 block text-xs font-bold text-slate-700">
           Workspace name
         </label>
 
         <input
           type="text"
+          id="workspace-name" autoComplete="organization"
           value={workspaceName}
           onChange={(e) => setWorkspaceName(e.target.value)}
           placeholder="Your company or team name"
@@ -210,12 +201,13 @@ export default function SignupPage() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-bold text-slate-700">
+        <label htmlFor="work-email" className="mb-1.5 block text-xs font-bold text-slate-700">
           Work email
         </label>
 
         <input
           type="email"
+          id="work-email" autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@company.com"
@@ -225,12 +217,13 @@ export default function SignupPage() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-bold text-slate-700">
+        <label htmlFor="password" className="mb-1.5 block text-xs font-bold text-slate-700">
           Password
         </label>
 
         <input
           type="password"
+          id="password" autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Minimum 8 characters"

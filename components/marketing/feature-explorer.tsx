@@ -1,6 +1,49 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
+import { useState } from "react";
 import { featureCatalog } from "@/lib/marketing";
-const groups = ["All features","Screenshots & AI","Time & reporting","Team management"];
-export function FeatureExplorer(){const [group,setGroup]=useState(0);const visible=featureCatalog.filter(f=>group===0||(group===1&&["daily-ai-summaries","screenshots","keyboard-activity"].includes(f.slug))||(group===2&&["time-tracking","reports","desktop-tracker"].includes(f.slug))||(group===3&&["projects","admin-dashboard","leave-management","employee-management"].includes(f.slug)));return <><div className="cm-feature-filters" aria-label="Filter features">{groups.map((g,i)=><button key={g} aria-pressed={group===i} onClick={()=>setGroup(i)}>{g}</button>)}</div><div className="cm-feature-grid" aria-live="polite">{visible.map(f=><Link className={`cm-feature-card ${f.slug==="daily-ai-summaries"?"cm-feature-star":""}`} key={f.slug} href={`/features/${f.slug}`}><div className="cm-feature-top"><span className="cm-icon-box" aria-hidden="true">{f.icon}</span>{f.slug==="daily-ai-summaries"?<span className="cm-tag">AVAILABLE WITH AI PLAN</span>:<span aria-hidden="true">↗</span>}</div><h3>{f.name}</h3><p>{f.description}</p><span className="cm-text-link">Explore feature →</span></Link>)}</div></>}
+const groups = [
+  ["Time & projects", 1, 4, 5, 9],
+  ["Screenshots & AI", 2, 3, 0],
+  ["Team management", 6, 8, 7],
+] as const;
+export function FeatureExplorer() {
+  const [group, set] = useState(0);
+  return (
+    <>
+      <div
+        className="cm-feature-filters"
+        role="group"
+        aria-label="Filter features"
+      >
+        {groups.map(([label], i) => (
+          <button key={label} aria-pressed={group === i} onClick={() => set(i)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="feature-list" aria-live="polite" key={group}>
+        {groups[group].map((n) => {
+          if (typeof n === "string") return null;
+          const f = featureCatalog[n];
+          return (
+            <Link key={n} id={f.slug} href={"/features/" + f.slug}>
+              <span className="feature-symbol" aria-hidden="true">
+                {f.icon}
+              </span>
+              <div>
+                <h3>{f.name}</h3>
+                <p>{f.description}</p>
+              </div>
+              <b aria-hidden="true">
+                <span className="cm-up" aria-hidden="true">
+                  →
+                </span>
+              </b>
+            </Link>
+          );
+        })}
+      </div>
+    </>
+  );
+}

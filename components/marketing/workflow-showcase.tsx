@@ -1,0 +1,9 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+const stages = [
+ {label:"Track",title:"Make every project session count",copy:"Choose an assigned project and start the timer on Windows or in your browser.",steps:["Choose a project","Start your timer","Stop when finished"],slug:"time-tracking",icon:"◷"},
+ {label:"Monitor",title:"Understand activity in context",copy:"Review sampled screenshots and keyboard and mouse activity from the Windows tracker. Activity alone does not measure productivity.",steps:["Select an employee","Review activity intervals","Open sampled screenshots"],slug:"screenshots",icon:"▧"},
+ {label:"Review",title:"Turn tracked hours into useful reports",copy:"Compare project hours and employee timesheets. Optional AI summaries describe work visible in sampled Windows screenshots.",steps:["Review team timesheets","Compare project totals","Read optional AI summaries"],slug:"reports",icon:"▥"}
+];
+export function WorkflowShowcase(){const [active,setActive]=useState(0);const s=stages[active];return <section className="cm-section cm-workflow-showcase"><div className="cm-container"><div className="cm-section-heading"><p className="cm-eyebrow">ONE CONNECTED WORKFLOW</p><h2>Track, monitor and review</h2><p>From an employee’s first session to the admin’s weekly review.</p></div><div className="cm-stage-controls" aria-label="Workflow stages">{stages.map((item,i)=><button type="button" key={item.label} aria-pressed={active===i} onClick={()=>setActive(i)}>{item.label}</button>)}</div><div className="cm-stage-panel" key={s.label}><div><p className="cm-eyebrow">STEP 0{active+1}</p><h3>{s.title}</h3><p>{s.copy}</p><Link className="cm-text-link" href={'/features/'+s.slug}>Explore feature →</Link></div><div className="cm-stage-visual"><span aria-hidden="true">{s.icon}</span>{s.steps.map((step,i)=><div key={step}><b>{i+1}</b>{step}</div>)}</div></div></div></section>}

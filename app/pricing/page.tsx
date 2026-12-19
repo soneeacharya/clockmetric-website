@@ -1,8 +1,35 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { DetailLayout, Questions } from "@/components/marketing/detail-layout";
 import { PricingCalculator } from "@/components/marketing/pricing-calculator";
 import "../marketing.css";
-export const metadata: Metadata = {title:"Pricing | A$10 Without AI · A$13 With AI | ClockMetric",description:"Compare ClockMetric plans. A$10 without AI or A$13 with AI per active employee/month, with a 14-day free trial."};
-const included=["Employee and project time tracking","Windows desktop tracker","Automatic screenshots and activity monitoring","Web admin dashboard","Timesheets and weekly reports","Employee, project and leave management"];
-export default function Page(){return <DetailLayout label="Pricing" title="Two plans. One simple monthly price." description="Choose time tracking and team management, or add daily AI summaries. Both plans include a 14-day free trial. Prices are in Australian dollars."><section className="cm-section"><div className="cm-container"><div className="cm-plan-grid">{[false,true].map(ai=><article className="cm-plan-card" key={String(ai)}><span className="cm-tag">{ai ? "WITH AI" : "WITHOUT AI"}</span><div className="cm-price">A${ai ? 13 : 10}<span>per active employee<br/>per month</span></div><p>{ai ? "All the team tools, plus a short daily overview of recorded work." : "Track time, manage your team and review work records."}</p><ul className="cm-checks">{included.map(i=><li key={i}><span>✓</span>{i}</li>)}<li><span>{ai ? "✓" : "—"}</span>{ai ? "Daily AI work summaries included" : "AI summaries not included"}</li></ul><Link href="/signup" className="cm-button">Start your 14-day trial →</Link></article>)}</div></div></section><section className="cm-section cm-warm"><div className="cm-container cm-split"><div><p className="cm-eyebrow">ESTIMATE YOUR COST</p><h2>What will your team pay?</h2><p>Only approved, active users with the employee role count towards your bill. Admins are not counted. Disabled employees stop counting from the next billing period.</p><p>For 10 active employees, that is A$100 per month without AI or A$130 with AI. Confirm billing details and any applicable taxes in your workspace.</p></div><PricingCalculator/></div></section><Questions items={[["How long is the free trial?","14 days. Set up your workspace and try ClockMetric with your team."],["Which plan includes AI summaries?","The With AI plan at A$13 per active employee per month. The A$10 plan does not include AI summaries."],["Do I pay for admins?","No. Only approved, active users with the employee role count as paid employee seats."],["What happens when I disable an employee?","They stop counting towards billing from the next billing period."],["Does the calculator change my subscription?","No. It only shows an estimate. Review and manage your subscription in your workspace."]]}/></DetailLayout>}
+export const metadata = {
+  title: "Pricing | ClockMetric",
+  description:
+    "Compare A$10 and A$13 monthly plans and estimate the cost of time tracking for your team.",
+};
+export default function Page() {
+  return (
+    <DetailLayout
+      label="Pricing"
+      title="Estimate your monthly cost"
+      description="Both plans include project timers, timesheets, reports, leave requests and Windows activity tracking. Add daily AI summaries for the people who need them."
+    >
+      <PricingCalculator />
+      <Questions
+        items={[
+          [
+            "How much would ten people cost?",
+            "Ten people without AI cost A$100 a month. If four of them use AI, the total is A$112 a month.",
+          ],
+          [
+            "Does the calculator change my subscription?",
+            "No. It only estimates costs in Australian dollars. Review your actual plan in Billing.",
+          ],
+          [
+            "What happens when I promote an employee to Working Admin?",
+            "They keep their existing plan and can continue tracking time. Count them once in the calculator.",
+          ],
+        ]}
+      />
+    </DetailLayout>
+  );
+}

@@ -1,15 +1,45 @@
-import Link from "next/link";
 import { SiteHeader, SiteFooter, FinalCTA } from "@/components/marketing/site-header";
+import { Questions } from "@/components/marketing/detail-layout";
+import { BenefitCards } from "@/components/marketing/benefit-cards";
 import { DashboardPreview } from "@/components/marketing/dashboard-preview";
-import { AISummaryPreview } from "@/components/marketing/product-demo";
-import { featureCatalog } from "@/lib/marketing";
+import { WorkflowShowcase } from "@/components/marketing/workflow-showcase";
+import { Tour } from "@/components/marketing/tour";
+import { PricingCalculator } from "@/components/marketing/pricing-calculator";
+import { FeatureExplorer } from "@/components/marketing/feature-explorer";
+import { faqs } from "@/lib/marketing";
 import "./marketing.css";
 export default function Home() {
- return <div className="cm-site"><a className="cm-skip" href="#main-content">Skip to content</a><SiteHeader/><main id="main-content">
- <section className="cm-hero cm-new-hero"><div className="cm-container"><div className="cm-hero-layout"><div className="cm-hero-copy"><Link className="cm-pill" href="/platform">Time tracking for remote teams →</Link><h1>Know where<br/>your team’s<br/><span>time goes.</span></h1><p className="cm-hero-description">Track work hours, organise projects and see who’s working. Review timesheets, screenshots and daily AI summaries from one dashboard.</p><div className="cm-hero-actions"><Link href="/signup" className="cm-button">Start your free trial →</Link><Link href="/how-it-works" className="cm-button cm-button-secondary">See how it works →</Link></div><p className="cm-hero-note"><span>✓ 14-day free trial</span><span>✓ From A$10 per active employee/month</span></p></div><div className="cm-hero-product"><AISummaryPreview/><p className="cm-demo-disclaimer">Example summary with sample data. AI summaries are available on the A$13 plan.</p></div></div><div className="cm-platform-strip"><span>EVERYDAY TOOLS FOR YOUR TEAM</span><div><Link href="/features/time-tracking">Track hours →</Link><Link href="/features/projects">Manage projects →</Link><Link href="/features/reports">Review reports →</Link><Link href="/ai-summaries">Read daily summaries →</Link></div></div></div></section>
- <section className="cm-section"><div className="cm-container"><div className="cm-heading-row"><div><p className="cm-eyebrow">YOUR TEAM, IN ONE PLACE</p><h2>Less checking in.<br/>More time to get work done.</h2></div><p>Employees track time with the Windows app. You review hours, projects and team availability in your browser.</p></div><DashboardPreview/><Link href="/platform" className="cm-text-link">Explore the platform →</Link></div></section>
- <section className="cm-section cm-warm"><div className="cm-container"><div className="cm-heading-row"><div><p className="cm-eyebrow">FEATURES</p><h2>The tools you need,<br/>without the extra work.</h2></div><Link href="/features" className="cm-text-link">See all features →</Link></div><div className="cm-feature-grid">{["time-tracking","projects","reports","screenshots","employee-management","leave-management"].map(slug => {const f=featureCatalog.find(f=>f.slug===slug)!;return <Link key={f.slug} className="cm-feature-card" href={`/features/${f.slug}`}><span className="cm-icon-box">{f.icon}</span><h3>{f.name}</h3><p>{f.description}</p><span className="cm-text-link">Learn more →</span></Link>})}</div></div></section>
- <section className="cm-section"><div className="cm-container cm-split"><div className="cm-feature-copy"><p className="cm-eyebrow">DAILY AI SUMMARIES</p><h2>Catch up on the day<br/>without opening every screenshot.</h2><p>Get a short written overview of the work shown in your team’s screenshots and activity records. Open the original records whenever you need more detail.</p><p>Available with the A$13 plan. Summaries help you review the day; they do not measure the quality of someone’s work.</p><Link href="/ai-summaries" className="cm-text-link">See how AI summaries work →</Link></div><AISummaryPreview/></div></section>
- <section className="cm-section cm-warm"><div className="cm-container"><div className="cm-section-heading"><p className="cm-eyebrow">GETTING STARTED</p><h2>Set up. Track time. Review the day.</h2></div><div className="cm-steps">{[["01","Set up your team","Create a workspace, invite employees and add projects."],["02","Start tracking","Employees choose a project and start the Windows timer."],["03","Review the work","Open your dashboard to see hours, screenshots and reports."]].map(([n,t,d])=><article key={n}><span className="cm-step-number">{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><Link className="cm-text-link" href="/how-it-works">Read the setup guide →</Link></div></section>
- <section className="cm-section"><div className="cm-container cm-about-grid"><div><p className="cm-eyebrow">SIMPLE PRICING</p><h2>Choose what works<br/>for your team.</h2></div><div><p className="cm-lead">A$10 without AI or A$13 with AI, per active employee per month.</p><p>Both plans start with a 14-day free trial. Admins do not count as paid employee seats.</p><Link href="/pricing" className="cm-text-link">Compare plans and calculate your price →</Link><br/><Link href="/faq" className="cm-text-link">Read common questions →</Link></div></div></section><FinalCTA/></main><SiteFooter/></div>;
+  return (
+    <div className="cm-site">
+      <a className="cm-skip" href="#main-content">
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main-content">
+        <div id="product-preview">
+          <Tour />
+        </div>
+        <BenefitCards />
+        <WorkflowShowcase />
+        <section id="features" className="cm-section">
+          <div className="cm-container">
+            <div className="cm-section-heading">
+              <p className="cm-eyebrow">EXPLORE CLOCKMETRIC</p>
+              <h2>From the first timer to the weekly report</h2>
+            </div>
+            <FeatureExplorer />
+          </div>
+        </section>
+        <section className="cm-section cm-warm"><div className="cm-container"><div className="cm-section-heading"><p className="cm-eyebrow">TEAM DASHBOARD</p><h2>See hours, projects and team activity</h2><p>Explore an illustrative workspace with sample data.</p></div><DashboardPreview /></div></section>
+        <section className="cm-section cm-role-section"><div className="cm-container"><div className="cm-section-heading"><p className="cm-eyebrow">BUILT FOR REMOTE TEAMS</p><h2>One workspace, two perspectives</h2></div><div className="cm-role-grid"><article><span aria-hidden="true">◷</span><h3>For employees</h3><p>Choose assigned projects, track sessions and review your own timesheet.</p><a className="cm-text-link" href="/features/time-tracking">Explore time tracking →</a></article><article><span aria-hidden="true">▦</span><h3>For admins</h3><p>Manage projects, review team hours and understand recorded activity in context.</p><a className="cm-text-link" href="/features/admin-dashboard">Explore admin dashboard →</a></article></div></div></section>
+        <section className="cm-fact-strip" aria-label="Product specifications"><div className="cm-container"><div><strong>14 days</strong><span>Free trial</span></div><div><strong>15 min</strong><span>Windows activity intervals</span></div><div><strong>2 plans</strong><span>With or without AI</span></div><div><strong>Web + Windows</strong><span>Time tracking platforms</span></div></div></section>
+        <PricingCalculator />
+        <div id="faq">
+          <Questions items={faqs} />
+        </div>
+      <FinalCTA />
+      </main>
+      <SiteFooter />
+    </div>
+  );
 }

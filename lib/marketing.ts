@@ -1,23 +1,185 @@
 export const featureCatalog = [
- {slug:"daily-ai-summaries",name:"AI work summaries",icon:"✧",headline:"Read a short summary of each workday.",description:"Turn captured work activity into a readable daily overview. Catch up on what was visible, then explore the records whenever you need more context.",benefits:["Read a short overview before checking individual records","Bring observable work into everyday team conversations","Keep original screenshots and time records in reach"],steps:["Employees track their work against a project.","Captured screenshots provide visible work context.","Read the AI summary alongside time and activity records."],question:"Does an AI summary replace reviewing the work?",answer:"No. Summaries describe observable activity and can miss context. Use them as a starting point, alongside original records and conversations with your team."},
- {slug:"time-tracking",name:"Employee time tracking",icon:"◷",headline:"Track work hours by project.",description:"Choose a project, start the desktop timer and get into the work. ClockMetric keeps recorded hours connected to the project behind them.",benefits:["A simple start and stop workflow for employees","Project context attached to every work session","Recorded hours ready for timesheets and weekly reviews"],steps:["Select the project you are working on.","Start the Windows desktop timer.","Stop your session and review the recorded time."],question:"Do admins need to start a timer?",answer:"No. Employees track time in the desktop app. Admins manage their workspace and review team activity in the web dashboard."},
- {slug:"screenshots",name:"Automatic screenshots",icon:"▧",headline:"Review screenshots from tracked work sessions.",description:"Automatic and random screenshots give recorded work sessions a visual record. Review captures by employee and hour without losing track of the day.",benefits:["Work-session captures organised for easy review","Hourly groups keep the timeline manageable","Visual context that supports AI work summaries"],steps:["An employee starts a tracked work session.","Screenshots are captured during the active session.","Open the grouped timeline to review visible work."],question:"Are screenshots taken throughout the entire day?",answer:"Screenshots are captured during tracked sessions while the employee timer is running. Explain the tracking workflow to your team before they begin."},
- {slug:"keyboard-activity",name:"Keyboard & mouse activity",icon:"⌁",headline:"Review keyboard and mouse activity.",description:"Review keyboard and mouse activity intervals alongside recorded time. Compact hourly groups help you explore the day without an overwhelming wall of data.",benefits:["15-minute activity intervals","Expandable hourly groups","More context alongside screenshots and time"],steps:["Activity is measured while time is being tracked.","Intervals are organised into hourly groups.","Review the patterns with the related work records."],question:"Does activity alone measure productivity?",answer:"No. Activity counts provide context, but do not measure work quality or completed outcomes. Review them alongside project work and team conversations."},
- {slug:"projects",name:"Project management",icon:"▤",headline:"See how much time each project takes.",description:"Create projects and keep each employee’s tracked time attached to the right task. Review project totals when planning the week.",benefits:["Projects organised inside your workspace","Employee hours attached to the right work","Project totals for a more informed review"],steps:["Create projects for your team.","Employees select a project when tracking.","Review recorded hours by project."],question:"Can employees track different projects?",answer:"Yes. Employees select the relevant project before starting a session, keeping each recorded session connected to the right work."},
- {slug:"reports",name:"Timesheets & reports",icon:"▥",headline:"Check daily hours and weekly totals.",description:"Bring tracked hours into an organised view by employee and project. Go into your weekly check-in with a clear record of where time went.",benefits:["Daily and weekly time totals","Employee and project breakdowns","AI summaries add readable context to the numbers"],steps:["Your team records project-based work sessions.","Tracked hours are grouped into timesheets and reports.","Review totals together with AI work summaries."],question:"Can I see time by employee and project?",answer:"Yes. ClockMetric organises tracked time around employees and projects, helping admins review the working week from both perspectives."},
- {slug:"admin-dashboard",name:"Web admin dashboard",icon:"▦",headline:"See who is working and review their hours.",description:"See working and offline status, recorded hours and project totals in your browser. Move from an overview to the details that deserve your attention.",benefits:["Working and offline employee status","Connected employee and project views","Access through a browser on Windows or Mac"],steps:["Sign in to your workspace as an admin.","Review team status and tracked hours.","Explore employee records and AI work summaries."],question:"Does the admin dashboard work on a Mac?",answer:"Admins can use the web dashboard in their browser on a Mac or Windows computer. The employee desktop tracker described here is for Windows."},
- {slug:"leave-management",name:"Leave management",icon:"☼",headline:"Manage leave and check team availability.",description:"Bring leave into the same workspace as working time. Keep a clearer picture of team availability as you plan the days ahead.",benefits:["Employee leave in your team workspace","Availability alongside the working week","Less switching between separate team records"],steps:["Review employee leave in your workspace.","Check the dates and leave status.","Use availability to inform your team planning."],question:"Is leave management included in the plan?",answer:"Yes. Leave management is part of the ClockMetric platform described in the A$10 per active employee/month plan."},
- {slug:"employee-management",name:"Employee management",icon:"♙",headline:"Manage employees in one workspace.",description:"Keep your employees and their tracked work organised in one place. Give admins a clearer view of the people behind each project.",benefits:["Employees organised by workspace","Time and activity connected to each employee","Working and offline status for daily visibility"],steps:["Set up your workspace and add your employees.","Organise the projects your team works on.","Review employee time, activity and summaries."],question:"What does ClockMetric cost for 10 active employees?",answer:"10 active employees cost A$100 per month without AI or A$130 with AI. Start with a 14-day free trial."},
- {slug:"desktop-tracker",name:"Desktop employee tracker",icon:"▣",headline:"Choose a project and start your timer.",description:"A Windows desktop tracker for employees, connected to a browser dashboard for admins. One straightforward workflow from the first timer to the daily summary.",benefits:["Windows desktop tracking","Project selection before starting work","Connected screenshots, activity and time records"],steps:["Create your account and set up your workspace.","Install the Windows employee tracker.","Choose a project and start a work session."],question:"Is there a Mac employee desktop app?",answer:"This website describes the Windows employee tracker. Mac users can access the web admin dashboard; a Mac desktop tracker is not offered on this page."},
+  {
+    slug: "daily-ai-summaries",
+    icon: "✧",
+    name: "Daily AI summaries",
+    headline: "Review the work visible in screenshots",
+    description:
+      "With AI enabled, admins get a daily summary of sampled screenshots from the Windows tracker.",
+    steps: [
+      "Enable AI for the employee.",
+      "Track a project in the Windows app.",
+      "Compare the summary with the original captures.",
+    ],
+    question: "Does the summary cover every task?",
+    answer:
+      "No. Calls, offline work and tasks between captures can be missing. Check with the employee if you need more detail.",
+  },
+  {
+    slug: "time-tracking",
+    icon: "◷",
+    name: "Project timer",
+    headline: "Track time in a browser or on Windows",
+    description:
+      "Choose a project and start the timer. When you stop, ClockMetric adds the session to your timesheet.",
+    steps: [
+      "Open Timer in your personal dashboard.",
+      "Choose an active project and press Start.",
+      "Press Stop before changing projects.",
+    ],
+    question: "Can admins track their own hours?",
+    answer:
+      "Yes. Working Admins can switch to My Dashboard to track time and back to Admin Dashboard to review the team.",
+  },
+  {
+    slug: "screenshots",
+    icon: "▧",
+    name: "Automatic screenshots",
+    headline: "Review a Windows session by hour",
+    description:
+      "During a running Windows timer, ClockMetric takes screenshots at random intervals. The browser timer records time only.",
+    steps: [
+      "Explain screenshot capture to your team.",
+      "Start a project timer in the Windows app.",
+      "Choose an employee and hour to review captures.",
+    ],
+    question: "What happens when the timer stops?",
+    answer:
+      "The tracker stops taking screenshots. Previously captured images remain available for review until removed.",
+  },
+  {
+    slug: "keyboard-activity",
+    icon: "⌁",
+    name: "Keyboard and mouse activity",
+    headline: "Review activity in 15-minute intervals",
+    description:
+      "The Windows tracker groups keyboard and mouse activity into 15-minute intervals while the timer runs.",
+    steps: [
+      "Start the Windows timer.",
+      "Open Activities and select an employee.",
+      "Expand an hour to review its intervals.",
+    ],
+    question: "Does a quiet interval mean someone stopped working?",
+    answer:
+      "No. Reading, planning or attending a meeting may involve very little keyboard or mouse activity.",
+  },
+  {
+    slug: "projects",
+    icon: "▤",
+    name: "Project management",
+    headline: "Assign people to projects",
+    description:
+      "Create projects, assign employees and disable finished projects to prevent new sessions.",
+    steps: [
+      "Create a project in the admin dashboard.",
+      "Assign the people working on it.",
+      "Open Reports to see hours by project.",
+    ],
+    question: "Can someone work on multiple projects?",
+    answer:
+      "Yes. Stop the current session and choose the next assigned project before starting again.",
+  },
+  {
+    slug: "reports",
+    icon: "▥",
+    name: "Timesheets and reports",
+    headline: "Compare project hours over time",
+    description:
+      "Review weekly timesheets by employee and compare project totals for the week, month or lifetime of a project.",
+    steps: [
+      "Open Team Timesheet and select an employee.",
+      "Use Previous to review an earlier week.",
+      "Open a project in Reports for a breakdown by employee.",
+    ],
+    question: "How are hours added?",
+    answer:
+      "The timer updates the timesheet automatically. Employees can review their own entries in My Timesheet.",
+  },
+  {
+    slug: "admin-dashboard",
+    icon: "▦",
+    name: "Admin dashboard",
+    headline: "Review your team’s week",
+    description:
+      "See who is tracking time, compare weekly hours and open individual timesheets from your browser.",
+    steps: [
+      "Sign in as an admin.",
+      "Review the weekly hours chart.",
+      "Open Team Timesheet for a closer look.",
+    ],
+    question: "Can I use the dashboard on a Mac?",
+    answer:
+      "Yes. The web dashboard works in a browser. Automatic screenshots and activity tracking require the Windows app.",
+  },
+  {
+    slug: "leave-management",
+    icon: "☼",
+    name: "Leave requests",
+    headline: "Review leave before planning the week",
+    description:
+      "Employees can request time off and admins can review the dates and approve or decline requests.",
+    steps: [
+      "Submit a request under Leave.",
+      "Check the dates in Approvals.",
+      "Review the updated status.",
+    ],
+    question: "Where can employees check their requests?",
+    answer:
+      "Open Leave in the personal dashboard to see the status of a request.",
+  },
+  {
+    slug: "employee-management",
+    icon: "♙",
+    name: "Employee management",
+    headline: "Manage roles and weekly targets",
+    description:
+      "Invite employees, set weekly hours and give Working Admins access to both personal and team dashboards.",
+    steps: [
+      "Invite an employee to your workspace.",
+      "Set their weekly hours and assign a project.",
+      "Review tracked hours against their target in Reports.",
+    ],
+    question: "Who can promote a Working Admin?",
+    answer:
+      "The workspace owner or a super admin can promote an employee. Their existing billing plan still applies.",
+  },
+  {
+    slug: "desktop-tracker",
+    icon: "▣",
+    name: "Windows tracker",
+    headline: "Record desktop sessions by project",
+    description:
+      "Use the Windows app for time tracking with automatic screenshots and keyboard and mouse activity.",
+    steps: [
+      "Install the Windows app and sign in.",
+      "Select an assigned project and start tracking.",
+      "Stop the timer when you finish.",
+    ],
+    question: "Can I track time without installing the app?",
+    answer:
+      "Yes. Use the browser timer for time tracking only. It does not record screenshots or keyboard and mouse activity.",
+  },
 ] as const;
-export type FeatureSlug = typeof featureCatalog[number]["slug"];
-export const faqs: [string, string][] = [
- ["What is ClockMetric?","An employee time-tracking platform for remote teams. ClockMetric connects project hours, screenshots, keyboard activity, timesheets, AI work summaries and team management in one workspace."],
- ["How do AI work summaries help?","They turn visible work context into a readable overview, so admins can start with the summary and open the original records when they need more detail."],
- ["What is included in the 14-day trial?","Create your workspace and explore the ClockMetric workflow with your employees and projects for 14 days. After the trial, choose A$10 without AI or A$13 with AI per active employee per month."],
- ["How much does ClockMetric cost?","A$10 without AI or A$13 with AI per active employee per month. For 10 employees, that is A$100 or A$130 per month. Use the calculator above to estimate your team’s monthly cost."],
- ["Who uses the desktop app and the web dashboard?","Employees use the Windows desktop app to track work. Admins review hours, screenshots, activity and summaries in the web dashboard, accessible from a Windows or Mac browser."],
- ["When are screenshots and activity recorded?","During tracked work sessions while the employee timer is running. Screenshots and 15-minute activity intervals provide context alongside recorded hours."],
- ["Can I manage projects, employees and leave?","Yes. ClockMetric brings these together in your workspace, alongside timesheets, weekly reports and working/offline status."],
- ["Should I treat AI summaries as a final assessment?","No. AI summaries describe visible activity, and may miss context. Review original records and discuss work with your team before drawing conclusions."]
-];
+export type FeatureSlug = (typeof featureCatalog)[number]["slug"];
+export const faqs = [
+  [
+    "Can I track time without screenshots?",
+    "Yes. The browser timer records project time only. The Windows app captures screenshots and measures keyboard and mouse activity while the timer is running.",
+  ],
+  [
+    "Can an admin also track time?",
+    "Yes. A Working Admin can switch between My Dashboard for personal time tracking and Admin Dashboard for team reports.",
+  ],
+  [
+    "What does the AI summary cover?",
+    "It describes work visible in sampled Windows screenshots for people with AI enabled. It can miss tasks between captures and does not assess work quality.",
+  ],
+  [
+    "How much does the trial cost?",
+    "The first 14 days are free. Monthly pricing after the trial is A$10 per person without AI or A$13 with AI.",
+  ],
+  [
+    "Can I review hours for one project?",
+    "Yes. In Reports, choose Weekly, Monthly or Lifetime. Select the project to see each person’s hours.",
+  ],
+] as const;
